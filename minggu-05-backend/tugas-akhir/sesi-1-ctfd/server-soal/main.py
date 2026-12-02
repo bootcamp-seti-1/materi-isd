@@ -90,6 +90,9 @@ def daftar_item(
         hasil = [i for i in hasil if i["category"] == category]
     return hasil[offset : offset + limit]
 
+@app.get("/v1/items/termurah", response_model=Item)
+def item_termurah():
+    return min(ITEMS, key=lambda i: i["price"])
 
 @app.get("/v1/items/{item_id}", response_model=Item)
 def detail_item(item_id: int, response: Response):
@@ -98,9 +101,6 @@ def detail_item(item_id: int, response: Response):
     return item
 
 
-@app.get("/v1/items/termurah", response_model=Item)
-def item_termurah():
-    return min(ITEMS, key=lambda i: i["price"])
 
 
 @app.post("/v1/items", response_model=Item, status_code=201)
