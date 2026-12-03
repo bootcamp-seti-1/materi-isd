@@ -37,7 +37,7 @@ def daftar_task(
         params.append(priority)
 
     where = f"WHERE {' AND '.join(syarat)}" if syarat else ""
-    sql = f"SELECT {KOLOM} FROM tasks {where} ORDER BY id LIMIT %s OFFSET %s"
+    sql = f"SELECT {KOLOM} FROM tasks {where} ORDER BY priority ASC, id ASC LIMIT %s OFFSET %s"
     params += [limit, offset]
     return fetch_all(sql, tuple(params))
 
