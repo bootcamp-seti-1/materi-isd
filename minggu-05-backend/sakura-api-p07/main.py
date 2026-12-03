@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
+
 from routers import projects, tasks
 
 app = FastAPI(title="Sakura Tasks API", version="0.2.0")
@@ -12,6 +13,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 @app.exception_handler(mysql.connector.Error)
 def database_bermasalah(request: Request, exc: mysql.connector.Error):

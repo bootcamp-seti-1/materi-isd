@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 .env
 .venv/
 __pycache__/
+=======
+.env
+.venv/
+__pycache__/
+>>>>>>> bb7d129 (file cadangan)
