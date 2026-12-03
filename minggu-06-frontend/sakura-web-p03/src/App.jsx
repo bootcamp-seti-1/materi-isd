@@ -64,6 +64,7 @@ export default function App() {
 
   const sisa = tasks.filter((t) => t.status !== "done").length;
 
+
   return (
     <main className="halaman">
       <h1>Sakura Tasks</h1>
@@ -74,11 +75,11 @@ export default function App() {
       {error && <p className="error">⚠ {error}</p>}
       {!loading && !error && (
         <ul className="daftar">
-          {tasks.map((t) => (
+          {tasks.map((task) => (
             <TaskItem
-              key={t.id}
-              task={t}
-              namaProject={namaProject(t.project_id)}
+              key={task.id}
+              task={task}
+              namaProject={namaProject(task.project_id)}
               onUbahStatus={ubahStatus}
               onHapus={hapus}
             />
