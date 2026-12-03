@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const BASE_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
 async function request(path, { method = "GET", body } = {}) {
   let res;
@@ -8,8 +8,9 @@ async function request(path, { method = "GET", body } = {}) {
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
-  } catch {
-    throw new Error("Tidak bisa menghubungi server API. Sudah menyala di Terminal 1?");
+  } catch(err) {
+    
+    throw new Error(`Gagal menghubungi API (${BASE_URL}): ${err.message}`);
   }
   if (!res.ok) {
     throw new Error(await bacaPesanError(res));
