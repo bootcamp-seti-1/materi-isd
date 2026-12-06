@@ -64,7 +64,7 @@ def daftar_task(
         SELECT {KOLOM}
         FROM tasks
         {where}
-        ORDER BY id
+        ORDER BY priority ASC, id ASC
         LIMIT %s OFFSET %s
     """
 
