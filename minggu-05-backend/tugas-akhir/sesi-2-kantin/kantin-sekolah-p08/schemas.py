@@ -22,7 +22,7 @@ StatusPesanan = Literal["baru", "batal"]
 class MenuCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str = Field(min_length=aturan.NAMA_MIN, max_length=aturan.NAMA_MAX, strip_whitespace=True)
+    name: str = Field(strip_whitespace=True, min_length=aturan.NAMA_MIN, max_length=aturan.NAMA_MAX) #harusnya aturan strip whitespace didahulukan karena python akan memanggil strip whitespace terlebih dahulu sebelum memeriksa panjang string
     category: Kategori
     price: int = Field(ge=aturan.HARGA_MIN, le=aturan.HARGA_MAX, multiple_of=aturan.KELIPATAN_HARGA)
     stock: int = Field(default=0, ge=0, le=aturan.STOK_MAX)
@@ -31,7 +31,7 @@ class MenuCreate(BaseModel):
 class MenuUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str | None = Field(default=None, min_length=aturan.NAMA_MIN, max_length=aturan.NAMA_MAX, strip_whitespace=True)
+    name: str | None = Field(default=None, strip_whitespace=True, min_length=aturan.NAMA_MIN, max_length=aturan.NAMA_MAX)
     category: Kategori | None = None
     price: int | None = Field(default=None, ge=aturan.HARGA_MIN, le=aturan.HARGA_MAX, multiple_of=aturan.KELIPATAN_HARGA)
     stock: int | None = Field(default=None, ge=0, le=aturan.STOK_MAX)

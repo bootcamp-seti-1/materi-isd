@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #fafafa; color: #222; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.kartu { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 8px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.kartu .nama { font-weight: 600; flex: 1; min-width: 120px; }
+.error { background: #fdecea; border: 1px solid #f5a5a0; color: #8a1c14; padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+.sukses { background: #e8f5e9; border: 1px solid #9ccc9f; color: #1b5e20; padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+input[type="number"] { width: 60px; }
