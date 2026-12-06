@@ -35,10 +35,31 @@ async function bacaPesanError(res) {
   return `Permintaan gagal (status ${res.status})`;
 }
 
-// TODO: tulis fungsi-fungsi di bawah dengan memanggil request(). Semua pemanggilan ke API harus lewat file ini.
-//
-// getMenus(category)         GET   /v1/menus            (category boleh kosong = semua menu)
-// createMenu(data)           POST  /v1/menus
-// createOrder(menuId, qty)   POST  /v1/orders           body: {"menu_id": 4, "qty": 2}
-// getOrders()                GET   /v1/orders
-// batalkanPesanan(id)        POST  /v1/orders/{id}/batal
+export function getMenus(category) {
+  const query = category ? `?category=${encodeURIComponent(category)}` : "";
+  return request(`/v1/menus${query}`);
+}
+
+export function createMenu(data) {
+  return request("/v1/menus", {
+    method: "POST",
+    body: data,
+  });
+}
+
+export function createOrder(menuId, qty) {
+  return request("/v1/orders", {
+    method: "POST",
+    body: { menu_id: menuId, qty },
+  });
+}
+
+export function getOrders() {
+  return request("/v1/orders");
+}
+
+export function batalkanPesanan(id) {
+  return request(`/v1/orders/${id}/batal`, {
+    method: "POST",
+  });
+}
