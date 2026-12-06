@@ -68,6 +68,14 @@ export default function App() {
   }, [category]);
 
   function handleQtyChange(menuId, value) {
+    if (value === "") {
+      setQuantities((prev) => ({
+        ...prev,
+        [menuId]: "",
+      }));
+      return;
+    }
+
     const parsed = Number(value);
     setQuantities((prev) => ({
       ...prev,
