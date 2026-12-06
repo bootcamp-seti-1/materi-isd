@@ -1,0 +1,290 @@
+:root {
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  color: #3e3027;
+  background: #f3eadc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --cream: #f3eadc;
+  --cream-light: #fffaf2;
+  --cream-deep: #ead9c3;
+  --brown: #684832;
+  --brown-dark: #493426;
+  --brown-soft: #8b6a51;
+  --border: #e7d8c6;
+  --muted: #7b6a5d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #3e3027;
+  background:
+    radial-gradient(ellipse at 12% 4%, #fff8eb 0, transparent 34rem),
+    linear-gradient(145deg, #f3eadc 0%, #efe3d2 55%, #f7f0e5 100%);
+  line-height: 1.55;
+}
+
+main {
+  width: min(100% - 32px, 900px);
+  min-height: calc(100vh - 64px);
+  margin: 32px auto;
+  padding: clamp(24px, 5vw, 48px);
+  background: rgb(255 250 242 / 92%);
+  border: 1px solid rgb(231 216 198 / 85%);
+  border-radius: 28px;
+  box-shadow: 0 18px 55px rgb(75 52 34 / 10%);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 24px;
+  color: var(--brown-dark);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: var(--brown);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+label {
+  color: var(--brown-dark);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+main > label {
+  display: inline-block;
+  margin: 0 8px 10px 0;
+}
+
+select,
+input {
+  min-height: 44px;
+  padding: 9px 12px;
+  color: var(--brown-dark);
+  background: #fffdf9;
+  border: 1px solid #d9c6af;
+  border-radius: 12px;
+  font: inherit;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+select {
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 82px;
+}
+
+input[type="text"],
+form input,
+form select {
+  width: 100%;
+}
+
+select:focus,
+input:focus {
+  border-color: #9c704c;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(156 112 76 / 18%);
+}
+
+button {
+  min-height: 42px;
+  padding: 9px 16px;
+  color: #fffaf2;
+  background: var(--brown);
+  border: 1px solid var(--brown);
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--brown-dark);
+  box-shadow: 0 5px 14px rgb(73 52 38 / 16%);
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 3px solid #c89b72;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  color: #75695f;
+  background: #e5ddd3;
+  border-color: #d7ccbf;
+  cursor: not-allowed;
+}
+
+main > section {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+section[aria-label="Daftar menu"],
+section[aria-labelledby="judul-pesanan"] > [data-testid="daftar-pesanan"] {
+  display: grid;
+  gap: 12px;
+}
+
+.kartu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 16px 18px;
+  background: #fffdf9;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 5px 16px rgb(75 52 34 / 5%);
+}
+
+.kartu .nama {
+  min-width: 130px;
+  flex: 1;
+  color: var(--brown-dark);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.kartu > span:not(.nama) {
+  color: var(--brown-soft);
+  font-weight: 600;
+}
+
+.kartu label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.kartu [data-testid$="-status"] {
+  padding: 4px 10px;
+  color: var(--brown);
+  background: #f1e5d5;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.error,
+.sukses {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 14px;
+}
+
+.error {
+  color: #7b3026;
+  background: #f8e8e2;
+  border-color: #e9c2b5;
+}
+
+.sukses {
+  color: #496044;
+  background: #edf1e5;
+  border-color: #cdd8bd;
+}
+
+[data-testid="memuat"],
+[data-testid="kosong"],
+section[aria-labelledby="judul-pesanan"] > p {
+  color: var(--muted);
+}
+
+section[aria-labelledby="judul-menu-baru"] {
+  padding: 24px;
+  background: #f7efe3;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 16px;
+  max-width: 620px;
+}
+
+form button {
+  grid-column: 2;
+  justify-self: start;
+  min-width: 120px;
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 20px, 900px);
+    min-height: calc(100vh - 20px);
+    margin: 10px auto;
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .kartu {
+    gap: 10px 12px;
+    padding: 14px;
+  }
+
+  .kartu .nama {
+    flex-basis: 100%;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  form input,
+  form select {
+    margin-bottom: 8px;
+  }
+
+  form button {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

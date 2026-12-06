@@ -297,10 +297,10 @@ button.hapus {
 
 ### Titik cek Persiapan
 
-- [ ] `node -v` menampilkan `v22...`
-- [ ] Folder `sakura-web-p00` ada dan `npm run dev` pernah berhasil
-- [ ] `src/index.css` dan `src/App.css` sudah diganti
-- [ ] Sakura Tasks API dari minggu 5 bisa dijalankan
+- [✓] `node -v` menampilkan `v22...`
+- [✓] Folder `sakura-web-p00` ada dan `npm run dev` pernah berhasil
+- [✓] `src/index.css` dan `src/App.css` sudah diganti
+- [] Sakura Tasks API dari minggu 5 bisa dijalankan
 
 ---
 
@@ -399,8 +399,8 @@ Buka `http://localhost:5173`. Biarkan Terminal 1 dan 2 menyala sampai selesai.
 
 ### Titik cek A
 
-- [ ] `http://localhost:8000/v1/tasks` di browser menampilkan 8 tugas
-- [ ] `http://localhost:5173` terbuka
+- [✓] `http://localhost:8000/v1/tasks` di browser menampilkan 8 tugas
+- [✓] `http://localhost:5173` terbuka
 
 ---
 
@@ -512,8 +512,8 @@ Tidak bisa menghubungi server: fetch failed
 
 ### Titik cek B
 
-- [ ] Kedua latihan menghasilkan keluaran yang sama
-- [ ] Aku bisa menjelaskan beda `map`, `filter`, dan `find`
+- [✓] Kedua latihan menghasilkan keluaran yang sama
+- [✓] Aku bisa menjelaskan beda `map`, `filter`, dan `find`
 
 ---
 
@@ -556,8 +556,8 @@ Simpan, lalu ulangi `fetch` di Console.
 
 ### Titik cek C
 
-- [ ] Console menampilkan daftar `(8) [{…}, ...]`
-- [ ] Aku bisa menjelaskan kenapa `curl` tidak terkena CORS
+- [✓] Console menampilkan daftar `(8) [{…}, ...]`
+- [✓] Aku bisa menjelaskan kenapa `curl` tidak terkena CORS
 
 ---
 
@@ -694,9 +694,9 @@ export default function App() {
 
 ### Titik cek D
 
-- [ ] Mengubah status dan menghapus bekerja, angkanya ikut berubah
-- [ ] Setelah halaman dimuat ulang, perubahan hilang (wajar, state hanya hidup di browser)
-- [ ] Aku bisa menjelaskan beda props dan state
+- [✓] Mengubah status dan menghapus bekerja, angkanya ikut berubah
+- [✓] Setelah halaman dimuat ulang, perubahan hilang (wajar, state hanya hidup di browser)
+- [✓] Aku bisa menjelaskan beda props dan state
 
 ---
 

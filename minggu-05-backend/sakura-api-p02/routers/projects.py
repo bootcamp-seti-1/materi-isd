@@ -32,7 +32,7 @@ def detail_project(project_id: int):
 def task_project(project_id: int):
     cari_project(project_id)
     return fetch_all(
-        f"SELECT {KOLOM} FROM tasks WHERE project_id = %s ORDER BY id",
+        f"SELECT {KOLOM} FROM tasks WHERE project_id = %s ORDER BY priority ASC, id ASC",
         (project_id,),
     )
 

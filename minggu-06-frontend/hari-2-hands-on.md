@@ -19,7 +19,7 @@ minggu-06-frontend/
 
 ## Persiapan sebelum mulai
 
-- [ ] Hari 1 selesai: daftar tugas dari API tampil di web (kalau belum, pakai **Jalur kejar**)
+- [✓] Hari 1 selesai: daftar tugas dari API tampil di web (kalau belum, pakai **Jalur kejar**)
 
 ## Peta Hari 2 (60 menit)
 
@@ -220,8 +220,8 @@ export default function App() {
 
 ### Titik cek G
 
-- [ ] Menambah tugas berhasil dan bertahan setelah halaman dimuat ulang
-- [ ] Pesan error dari API tampil di formulir
+- [✓] Menambah tugas berhasil dan bertahan setelah halaman dimuat ulang
+- [✓] Pesan error dari API tampil di formulir
 
 ---
 
@@ -340,8 +340,8 @@ export default function App() {
 
 ### Titik cek H
 
-- [ ] Perubahan status bertahan setelah halaman dimuat ulang
-- [ ] Menghapus tugas meminta konfirmasi dan benar-benar menghapus di API
+- [✓] Perubahan status bertahan setelah halaman dimuat ulang
+- [✓] Menghapus tugas meminta konfirmasi dan benar-benar menghapus di API
 
 ---
 
@@ -371,8 +371,8 @@ git push
 
 ### Titik cek I
 
-- [ ] `git push` selesai tanpa error
-- [ ] Di GitHub, `sakura-web-p00` memuat folder `src` dan `.env.example`, tanpa `.env` dan `node_modules`
+- [✓] `git push` selesai tanpa error
+- [✓] Di GitHub, `sakura-web-p00` memuat folder `src` dan `.env.example`, tanpa `.env` dan `node_modules`
 
 ---
 
