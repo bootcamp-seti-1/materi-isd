@@ -1,0 +1,244 @@
+"name","category","description","max_attempts","value","state","type","flags"
+"Soal 1 — Tugas yang Selesai","Easy","**Cerita.** Mbak Rani dari tim desain ingin tahu progres pekerjaan web toko kue. Mas Bayu mengekspor daftar tugas ke `tugas.json` dan meminta kamu mengolahnya dengan JavaScript, bukan menghitung manual.
+
+**Bahan.** `tugas.json` (12 tugas, tiap tugas punya `id`, `title`, `status`, `priority`) dan kerangka `soal.js` yang sudah membaca file itu menjadi array.
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-01
+```
+
+```text
+node soal.js
+```
+
+Buka `soal.js` di VS Code dan tulis kodemu di bawah baris `TODO`. Jalankan lagi dengan `node soal.js` setiap kali kamu mengubahnya.
+
+**Pertanyaan.** Ada berapa tugas berstatus `done`? Lalu, apa judul tugas **pertama** (urut sesuai isi file) yang berstatus `todo` dan `priority`-nya `1`?
+
+**Cara menjawab.** Tulis jumlahnya, lalu judulnya persis seperti di file, dipisah koma tanpa spasi di sekitar koma. Contoh bentuknya: `3,Judul Contoh`. Kirim jawabannya ke CTFd.","0","100","visible","standard","[{""type"":""static"",""content"":""5,Aktifkan mode gelap"",""data"":""case_insensitive""}]"
+"Soal 2 — Hapus Tanpa Jawaban","Easy","**Cerita.** Dimas menulis tombol Hapus di web, tetapi setelah tugas terhapus, tampilannya malah error. Ia curiga ada yang aneh dengan balasan server untuk `DELETE`.
+
+**Langkah awal: nyalakan server soal.** Buka terminal Ubuntu (Terminal 1), lalu ketik satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/server-soal
+```
+
+```text
+node server.js
+```
+
+**Yang harus muncul di layar:** `Server soal jalan di http://localhost:8100`. Biarkan Terminal 1 menyala. Ketik perintah `curl` di terminal lain (Terminal 2).
+
+Data server disimpan di memori. Kalau datanya sudah berubah karena soal lain, matikan server dengan `Ctrl+C` lalu jalankan lagi perintah di atas.
+
+**Perintah:**
+
+```text
+curl -i -X DELETE http://localhost:8100/v1/tasks/1
+```
+
+**Pertanyaan.** Jalankan perintah di atas. Berapa status code balasannya, dan berapa karakter isi body-nya (bagian di bawah baris kosong setelah header)?
+
+**Cara menjawab.** Tulis status code, lalu jumlah karakter body, dipisah koma tanpa spasi. Contoh bentuknya: `200,15`. Kirim jawabannya ke CTFd.","0","100","visible","standard","[{""type"":""static"",""content"":""204,0"",""data"":""case_insensitive""}]"
+"Soal 3 — Menu yang Dikunci","Easy","**Cerita.** Rina mencoba menimpa seluruh daftar menu dengan daftar kosong, tetapi programnya tidak berjalan seperti yang ia kira. Anehnya, menambah isi ke daftar yang sama justru berhasil.
+
+**Bahan.** File `daftar.js`.
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-03
+```
+
+**Perintah:**
+
+```text
+node daftar.js
+```
+
+**Pertanyaan.** Jalankan perintah di atas. Tulis panjang `menu` yang tercetak di baris terakhir, lalu nama error yang tercetak pada baris `Error:`.
+
+**Cara menjawab.** Tulis panjangnya, lalu nama error, dipisah koma tanpa spasi. Contoh bentuknya: `2,RangeError`. Kirim jawabannya ke CTFd.","0","100","visible","standard","[{""type"":""static"",""content"":""4,TypeError"",""data"":""case_insensitive""}]"
+"Soal 4 — Gerbang CORS","Easy","**Cerita.** Web Sakura Tasks dijalankan Vite di `http://localhost:5173`. Tim backend bilang API sudah ""dibuka untuk web"", tetapi browser tetap memblokir dengan pesan CORS. `curl` tidak memblokir apa pun, jadi kamu harus membaca sendiri izin yang dikirim server.
+
+**Langkah awal: nyalakan server soal.** Buka terminal Ubuntu (Terminal 1), lalu ketik satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/server-soal
+```
+
+```text
+node server.js
+```
+
+**Yang harus muncul di layar:** `Server soal jalan di http://localhost:8100`. Biarkan Terminal 1 menyala. Ketik perintah `curl` di terminal lain (Terminal 2).
+
+Data server disimpan di memori. Kalau datanya sudah berubah karena soal lain, matikan server dengan `Ctrl+C` lalu jalankan lagi perintah di atas.
+
+**Perintah:**
+
+```text
+curl -i -H ""Origin: http://localhost:5173"" ""http://localhost:8100/v1/tasks?limit=1""
+```
+
+**Pertanyaan.** Jalankan perintah di atas. Apa isi header `access-control-allow-origin` pada balasannya? Dengan isi itu, apakah browser akan mengizinkan web di `http://localhost:5173` membaca balasan ini (jawab `ya` atau `tidak`)?
+
+**Cara menjawab.** Tulis isi header persis seperti tampil, lalu `ya` atau `tidak`, dipisah koma tanpa spasi. Contoh bentuknya: `http://contoh.test,ya`. Kirim jawabannya ke CTFd.","0","100","visible","standard","[{""type"":""static"",""content"":""http://localhost:3000,tidak"",""data"":""case_insensitive""}]"
+"Soal 5 — Layar yang Tidak Berubah","Medium","**Cerita.** Di web Sakura Tasks, tombol Selesai kadang membuat tampilan berubah dan kadang tidak. Mas Bayu membuat tiruan kecil cara React memutuskan menggambar ulang, supaya kamu bisa melihat penyebabnya tanpa menjalankan React.
+
+**Bahan.** File `state.js`. Baca komentarnya: React tidak menggambar ulang kalau state yang baru adalah objek atau array yang **sama persis** dengan yang lama. `layar` adalah salinan data saat gambar ulang terakhir.
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-05
+```
+
+```text
+node state.js
+```
+
+Pelajari hasilnya dulu. Lalu, di `state.js`, **ubah Aksi B** supaya memakai cara yang sama dengan Aksi A. Ganti baris `tugas.set(daftar.map(...))` di Aksi B menjadi dua baris ini:
+
+```js
+daftar[1].status = ""done"";
+tugas.set(daftar);
+```
+
+**Perintah:**
+
+```text
+node state.js
+```
+
+**Pertanyaan.** Setelah Aksi B diubah seperti di atas, berapa nilai `renderUlang`? Lalu, menurut `layar`, apa status tugas 1 dan status tugas 2?
+
+**Cara menjawab.** Tulis `renderUlang`, status tugas 1, lalu status tugas 2, dipisah koma tanpa spasi. Contoh bentuknya: `5,doing,doing`. Kirim jawabannya ke CTFd.","0","200","visible","standard","[{""type"":""static"",""content"":""0,todo,todo"",""data"":""case_insensitive""}]"
+"Soal 6 — Halaman Ketiga","Medium","**Cerita.** Web Sakura Tasks menampilkan 2 tugas per halaman, dan Bu Wati hanya melihat tugas yang sedang dikerjakan. Ia membuka **halaman ke-3** (halaman pertama bernomor 1) dan melihat tugas yang menurutnya tidak masuk akal. Kamu diminta memastikan apa yang sebenarnya dikirim dan diterima.
+
+**Langkah awal: nyalakan server soal.** Buka terminal Ubuntu (Terminal 1), lalu ketik satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/server-soal
+```
+
+```text
+node server.js
+```
+
+**Yang harus muncul di layar:** `Server soal jalan di http://localhost:8100`. Biarkan Terminal 1 menyala. Ketik perintah `curl` di terminal lain (Terminal 2).
+
+Data server disimpan di memori. Kalau datanya sudah berubah karena soal lain, matikan server dengan `Ctrl+C` lalu jalankan lagi perintah di atas.
+
+**Perintah.** Ganti `...` dengan nilai `offset` yang benar untuk halaman ke-3:
+
+```text
+curl ""http://localhost:8100/v1/tasks?status=doing&limit=2&offset=...""
+```
+
+Kalau mau lebih rapi: tambahkan `| python3 -m json.tool` di ujung perintah.
+
+**Pertanyaan.** Berapa `offset` yang harus dikirim untuk halaman ke-3 dengan `limit=2`? Dan `id` tugas apa saja yang muncul (urut seperti di balasan)?
+
+**Cara menjawab.** Tulis `offset`, lalu id-id tugas, semuanya dipisah koma tanpa spasi. Contoh bentuknya: `4,20,21`. Kirim jawabannya ke CTFd.","0","200","visible","standard","[{""type"":""static"",""content"":""4,11,13"",""data"":""case_insensitive""}]"
+"Soal 7 — Delapan Kiriman Formulir","Medium","**Cerita.** Tim frontend membuat formulir tambah tugas dan menyiapkan delapan contoh isian. Mereka bertanya: mana yang akan diterima API, dan mana yang ditolak? Mereka tidak mau menebak, jadi kamu diminta mencobanya satu per satu.
+
+**Langkah awal: nyalakan server soal.** Buka terminal Ubuntu (Terminal 1), lalu ketik satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/server-soal
+```
+
+```text
+node server.js
+```
+
+**Yang harus muncul di layar:** `Server soal jalan di http://localhost:8100`. Biarkan Terminal 1 menyala. Ketik perintah `curl` di terminal lain (Terminal 2).
+
+Data server disimpan di memori. Kalau datanya sudah berubah karena soal lain, matikan server dengan `Ctrl+C` lalu jalankan lagi perintah di atas.
+
+**Bahan.** File `kiriman.txt` di folder soal ini berisi delapan perintah `curl`, bernomor 1 sampai 8.
+
+**Perintah:**
+
+```text
+cat ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-07/kiriman.txt
+```
+
+**Pertanyaan.** Jalankan kedelapan perintah di `kiriman.txt`. Kiriman nomor berapa saja yang diterima dengan status `201`?
+
+**Cara menjawab.** Tulis nomor kiriman yang diterima, urut dari kecil ke besar, dipisah koma tanpa spasi. Contoh bentuknya: `2,4,8`. Kirim jawabannya ke CTFd.","0","200","visible","standard","[{""type"":""static"",""content"":""1,3,5,8"",""data"":""case_insensitive""}]"
+"Soal 8 — Total yang Hilang","Hard","**Cerita.** Halaman keranjang Sakura Tasks menghitung total harga tiga barang yang diambil dari API. Totalnya selalu tercetak `0`. Dimas mengganti `forEach` dengan `Promise.all`, totalnya tidak lagi `0`, tetapi tetap salah. Kamu diminta menemukan kedua hal itu.
+
+**Bahan.** File `muat.js`. Harga barang 1, 2, 3 adalah 10000, 20000, 30000, dan server menjawab barang 3 paling cepat, barang 1 paling lambat.
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-08
+```
+
+```text
+node muat.js
+```
+
+Lihat hasilnya dulu. Lalu, di `muat.js`, ganti **hanya** baris `[1, 2, 3].forEach(async (id) => {` menjadi:
+
+```js
+await Promise.all([1, 2, 3].map(async (id) => {
+```
+
+dan baris penutupnya `});` (tepat di atas `console.log(""TOTAL:"", total);`) menjadi `}));`. Baris `total += await ambilHarga(id);` **jangan diubah**.
+
+**Perintah:**
+
+```text
+node muat.js
+```
+
+**Pertanyaan.** Berapa total yang **seharusnya** benar untuk ketiga barang itu? Lalu, berapa nilai `TOTAL` yang tercetak setelah perubahan di atas?
+
+**Cara menjawab.** Tulis total yang seharusnya, lalu total yang tercetak, dipisah koma tanpa spasi. Contoh bentuknya: `100,50`. Kirim jawabannya ke CTFd.","0","300","visible","standard","[{""type"":""static"",""content"":""60000,10000"",""data"":""case_insensitive""}]"
+"Soal 9 — Request Terakhir","Hard","**Cerita.** Pengguna mengeluh: setelah berganti filter lalu klik Berikutnya beberapa kali, daftarnya ""melompat"". Kamu diminta menemukan persis request apa yang dikirim web pada klik terakhir.
+
+**Bahan.** File `simulasi.js`, tiruan halaman daftar tugas. Setiap request tidak dikirim ke server, hanya dicatat di array `catatan`. Ada tiga aksi: `bukaHalaman()`, `klikBerikutnya()`, dan `pilihFilter(nilai)`.
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-09
+```
+
+Buka `simulasi.js` di VS Code dan tulis skenario di bagian `TODO` (semua aksi dipanggil dengan `await`).
+
+**Perintah:**
+
+```text
+node simulasi.js
+```
+
+**Pertanyaan.** Jalankan skenario ini berurutan: (1) buka halaman, (2) klik Berikutnya, (3) pilih filter `doing`, (4) klik Berikutnya, (5) klik Berikutnya. Apa `query string` (bagian setelah tanda `?`) dari request **terakhir**?
+
+**Cara menjawab.** Tulis query string persis seperti tercatat, termasuk urutan parameternya. Contoh bentuknya: `limit=9&offset=99&status=contoh`. Kirim jawabannya ke CTFd.","0","300","visible","standard","[{""type"":""static"",""content"":""limit=5&offset=10&status=doing"",""data"":""case_insensitive""}]"
+"Soal 10 — PIN di Dalam Bundle","Hard","**Cerita.** Mas Bayu menaruh PIN admin di file `.env` supaya ""aman"", lalu menjalankan `npm run build`. Seorang pengguna iseng membuka DevTools dan membaca PIN itu dari file JavaScript yang diunduh browser. Kamu diminta membuktikannya.
+
+**Bahan.** Hasil build di folder `dist/assets` (satu file JavaScript yang sudah dipadatkan) dan `.env.example`, yang menunjukkan nama-nama variabel di `.env` (isinya sengaja dikosongkan).
+
+**Langkah awal.** Ketik di terminal Ubuntu, satu per satu:
+
+```text
+cd ~/seti-isd-materi/minggu-06-frontend/tugas-akhir/sesi-1-ctfd/soal-10
+```
+
+**Perintah.** Buka file di `dist/assets` lewat VS Code, atau cari dengan `grep`, misalnya:
+
+```text
+grep -o ""pin[A-Za-z]*:\""[^\""]*\"""" dist/assets/*.js
+```
+
+**Pertanyaan.** Berapa PIN admin yang bisa dibaca di dalam file build? Lalu, dari empat variabel di `.env.example`, satu variabel nilainya **tidak** ikut masuk ke file build. Apa nama variabel itu?
+
+**Cara menjawab.** Tulis PIN, lalu nama variabel persis seperti di `.env.example`, dipisah koma tanpa spasi. Contoh bentuknya: `0000,VITE_CONTOH`. Kirim jawabannya ke CTFd.","0","300","visible","standard","[{""type"":""static"",""content"":""7364,RAHASIA_SERVER"",""data"":""case_insensitive""}]"
