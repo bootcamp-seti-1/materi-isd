@@ -35,7 +35,8 @@ const tugas = buatState([
 // Aksi B: tombol "Selesai" pada tugas 2
 {
   const daftar = tugas.ambil();
-  tugas.set(daftar.map((t) => (t.id === 2 ? { ...t, status: "done" } : t)));
+  daftar[1].status = "done";
+  tugas.set(daftar);
 }
 
 console.log(tugas.info());

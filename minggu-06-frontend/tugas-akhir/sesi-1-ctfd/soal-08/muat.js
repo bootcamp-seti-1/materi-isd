@@ -9,10 +9,10 @@ async function ambilHarga(id) {
 async function hitungTotal() {
   let total = 0;
 
-  [1, 2, 3].forEach(async (id) => {
+  await Promise.all([1, 2, 3].map(async (id) => {
     total += await ambilHarga(id);
     console.log("masuk:", id);
-  });
+  }));
 
   console.log("TOTAL:", total);
 }

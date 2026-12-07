@@ -44,6 +44,11 @@ async function pilihFilter(nilai) {
 }
 
 // ---- TODO: jalankan skenario dari soal di sini, lalu cetak request terakhir ----
-// await bukaHalaman();
-// ...
+await bukaHalaman();        // (1) buka halaman -> halaman=1, filter=""
+await klikBerikutnya();       // (2) klik Berikutnya -> halaman=2, filter=""
+await pilihFilter("doing");   // (3) pilih filter "doing" -> halaman=1, filter="doing"
+await klikBerikutnya();       // (4) klik Berikutnya -> halaman=2, filter="doing"
+await klikBerikutnya();       // (5) klik Berikutnya -> halaman=3, filter="doing"
+
 console.log(catatan);
+console.log("Request terakhir:", catatan.at(-1));
