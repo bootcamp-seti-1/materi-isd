@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "Rapikan menu", "status": "done", "priority": 2 },
+  { "id": 2, "title": "Pasang peta toko", "status": "todo", "priority": 3 },
+  { "id": 3, "title": "Ganti font judul", "status": "done", "priority": 3 },
+  { "id": 4, "title": "Tambah galeri kue", "status": "todo", "priority": 2 },
+  { "id": 5, "title": "Buat halaman tentang", "status": "doing", "priority": 1 },
+  { "id": 6, "title": "Aktifkan mode gelap", "status": "todo", "priority": 1 },
+  { "id": 7, "title": "Kompres foto produk", "status": "done", "priority": 1 },
+  { "id": 8, "title": "Tulis teks promo", "status": "todo", "priority": 1 },
+  { "id": 9, "title": "Uji formulir kontak", "status": "doing", "priority": 2 },
+  { "id": 10, "title": "Perbaiki tautan rusak", "status": "done", "priority": 2 },
+  { "id": 11, "title": "Pasang tombol WhatsApp", "status": "todo", "priority": 2 },
+  { "id": 12, "title": "Cek tampilan di HP", "status": "done", "priority": 3 }
+]

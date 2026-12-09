@@ -1,0 +1,25 @@
+# Jalankan satu per satu dari Terminal 2. Lihat status code di baris pertama response.
+
+# Kiriman 1
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 1, "title": "Rapikan footer", "priority": 3}'
+
+# Kiriman 2
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 1, "title": "  Ui  "}'
+
+# Kiriman 3
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 2, "title": "Uji kecepatan", "status": "doing", "due_date": null}'
+
+# Kiriman 4
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 2, "title": "Pasang favicon", "prioritas": 2}'
+
+# Kiriman 5
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 1, "title": "Tes pembayaran", "priority": "3"}'
+
+# Kiriman 6
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 3, "title": "Siapkan demo", "priority": 4}'
+
+# Kiriman 7
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 3, "title": "Revisi teks", "status": "Done"}'
+
+# Kiriman 8
+curl -i -X POST http://localhost:8100/v1/tasks -H "Content-Type: application/json" -d '{"project_id": 2, "title": "Backup data", "due_date": "2026-12-31"}'
