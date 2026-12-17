@@ -1,0 +1,121 @@
+2026-12-14 09:00:06,642 INFO     sakura.http [a75c98c0] | GET /v1/tasks/5 -> 200 (10.4 ms)
+2026-12-14 09:00:07,342 INFO     sakura.http [e44a5813] | GET /v1/tasks/1 -> 200 (7.5 ms)
+2026-12-14 09:00:12,359 INFO     sakura.http [62bf4033] | GET /v1/tasks/3 -> 200 (10.8 ms)
+2026-12-14 09:00:15,671 WARNING  sakura.tasks [18a705d1] | tugas tidak ditemukan id=40
+2026-12-14 09:00:15,671 INFO     sakura.http [18a705d1] | GET /v1/tasks/40 -> 404 (7.1 ms)
+2026-12-14 09:00:18,461 INFO     sakura.http [32d0fc70] | GET /v1/tasks/2 -> 200 (3.7 ms)
+2026-12-14 09:00:20,136 INFO     sakura.http [ecd800ea] | GET /v1/tasks/3 -> 200 (3.7 ms)
+2026-12-14 09:00:21,612 INFO     sakura.http [134d2d37] | GET /v1/tasks/5 -> 200 (7.5 ms)
+2026-12-14 09:00:27,962 WARNING  sakura.tasks [ede28678] | tugas tidak ditemukan id=77
+2026-12-14 09:00:27,962 INFO     sakura.http [ede28678] | GET /v1/tasks/77 -> 404 (11.0 ms)
+2026-12-14 09:00:33,698 INFO     sakura.http [c9e26560] | GET /v1/tasks/5 -> 200 (4.3 ms)
+2026-12-14 09:00:41,778 WARNING  sakura.tasks [7274fa37] | tugas tidak ditemukan id=77
+2026-12-14 09:00:41,778 INFO     sakura.http [7274fa37] | GET /v1/tasks/77 -> 404 (10.6 ms)
+2026-12-14 09:00:44,119 INFO     sakura.http [e6fcb8b0] | GET /v1/tasks/3 -> 200 (9.5 ms)
+2026-12-14 09:00:47,046 WARNING  sakura.tasks [45d21b6c] | tugas tidak ditemukan id=40
+2026-12-14 09:00:47,046 INFO     sakura.http [45d21b6c] | GET /v1/tasks/40 -> 404 (5.6 ms)
+2026-12-14 09:00:49,932 WARNING  sakura.tasks [8c738d9c] | tugas tidak ditemukan id=404
+2026-12-14 09:00:49,932 INFO     sakura.http [8c738d9c] | GET /v1/tasks/404 -> 404 (10.8 ms)
+2026-12-14 09:00:54,248 INFO     sakura.http [3fe7f5f9] | GET /v1/tasks/2 -> 200 (5.1 ms)
+2026-12-14 09:01:02,760 WARNING  sakura.tasks [fc106dfa] | tugas tidak ditemukan id=42
+2026-12-14 09:01:02,760 INFO     sakura.http [fc106dfa] | GET /v1/tasks/42 -> 404 (9.4 ms)
+2026-12-14 09:01:05,982 INFO     sakura.http [d075c40c] | GET /v1/tasks/1 -> 200 (4.9 ms)
+2026-12-14 09:01:10,820 INFO     sakura.http [07c51a5f] | GET /v1/tasks/2 -> 200 (9.2 ms)
+2026-12-14 09:01:11,876 WARNING  sakura.tasks [6b58f2e0] | tugas tidak ditemukan id=40
+2026-12-14 09:01:11,876 INFO     sakura.http [6b58f2e0] | GET /v1/tasks/40 -> 404 (3.3 ms)
+2026-12-14 09:01:17,264 WARNING  sakura.tasks [c2aeb522] | tugas tidak ditemukan id=42
+2026-12-14 09:01:17,264 INFO     sakura.http [c2aeb522] | GET /v1/tasks/42 -> 404 (6.9 ms)
+2026-12-14 09:01:23,411 WARNING  sakura.tasks [5e585220] | tugas tidak ditemukan id=42
+2026-12-14 09:01:23,411 INFO     sakura.http [5e585220] | GET /v1/tasks/42 -> 404 (5.9 ms)
+2026-12-14 09:01:28,939 WARNING  sakura.tasks [a061d304] | tugas tidak ditemukan id=40
+2026-12-14 09:01:28,939 INFO     sakura.http [a061d304] | GET /v1/tasks/40 -> 404 (8.7 ms)
+2026-12-14 09:01:33,824 INFO     sakura.http [b5fcf885] | GET /v1/tasks/5 -> 200 (2.3 ms)
+2026-12-14 09:01:38,743 WARNING  sakura.tasks [16a99898] | tugas tidak ditemukan id=40
+2026-12-14 09:01:38,743 INFO     sakura.http [16a99898] | GET /v1/tasks/40 -> 404 (3.1 ms)
+2026-12-14 09:01:40,246 WARNING  sakura.tasks [894c0b7b] | tugas tidak ditemukan id=77
+2026-12-14 09:01:40,246 INFO     sakura.http [894c0b7b] | GET /v1/tasks/77 -> 404 (9.6 ms)
+2026-12-14 09:01:48,021 INFO     sakura.http [d71619b0] | GET /v1/tasks/3 -> 200 (8.3 ms)
+2026-12-14 09:01:55,319 INFO     sakura.http [2f13ce22] | GET /v1/tasks/1 -> 200 (3.1 ms)
+2026-12-14 09:02:00,213 WARNING  sakura.tasks [edc8142c] | tugas tidak ditemukan id=77
+2026-12-14 09:02:00,213 INFO     sakura.http [edc8142c] | GET /v1/tasks/77 -> 404 (6.5 ms)
+2026-12-14 09:02:08,321 WARNING  sakura.tasks [6b259658] | tugas tidak ditemukan id=40
+2026-12-14 09:02:08,321 INFO     sakura.http [6b259658] | GET /v1/tasks/40 -> 404 (8.2 ms)
+2026-12-14 09:02:16,787 WARNING  sakura.tasks [27750228] | tugas tidak ditemukan id=42
+2026-12-14 09:02:16,787 INFO     sakura.http [27750228] | GET /v1/tasks/42 -> 404 (5.1 ms)
+2026-12-14 09:02:20,047 INFO     sakura.http [4845b0f2] | GET /v1/tasks/2 -> 200 (2.9 ms)
+2026-12-14 09:02:22,278 INFO     sakura.http [b4268b72] | GET /v1/tasks/3 -> 200 (5.8 ms)
+2026-12-14 09:02:24,043 INFO     sakura.http [525e768f] | GET /v1/tasks/5 -> 200 (5.7 ms)
+2026-12-14 09:02:25,817 WARNING  sakura.tasks [bdfbefbc] | tugas tidak ditemukan id=40
+2026-12-14 09:02:25,817 INFO     sakura.http [bdfbefbc] | GET /v1/tasks/40 -> 404 (3.8 ms)
+2026-12-14 09:02:27,780 WARNING  sakura.tasks [0e49dfe4] | tugas tidak ditemukan id=404
+2026-12-14 09:02:27,780 INFO     sakura.http [0e49dfe4] | GET /v1/tasks/404 -> 404 (6.0 ms)
+2026-12-14 09:02:31,958 WARNING  sakura.tasks [2b239987] | tugas tidak ditemukan id=42
+2026-12-14 09:02:31,958 INFO     sakura.http [2b239987] | GET /v1/tasks/42 -> 404 (4.7 ms)
+2026-12-14 09:02:32,454 WARNING  sakura.tasks [ed2e73d4] | tugas tidak ditemukan id=77
+2026-12-14 09:02:32,454 INFO     sakura.http [ed2e73d4] | GET /v1/tasks/77 -> 404 (10.1 ms)
+2026-12-14 09:02:34,992 INFO     sakura.http [30e76dac] | GET /v1/tasks/5 -> 200 (11.1 ms)
+2026-12-14 09:02:42,200 WARNING  sakura.tasks [e98c1d96] | tugas tidak ditemukan id=42
+2026-12-14 09:02:42,200 INFO     sakura.http [e98c1d96] | GET /v1/tasks/42 -> 404 (4.3 ms)
+2026-12-14 09:02:45,403 WARNING  sakura.tasks [1ac1f1fd] | tugas tidak ditemukan id=40
+2026-12-14 09:02:45,403 INFO     sakura.http [1ac1f1fd] | GET /v1/tasks/40 -> 404 (4.1 ms)
+2026-12-14 09:02:53,079 INFO     sakura.http [4ed37f02] | GET /v1/tasks/5 -> 200 (3.8 ms)
+2026-12-14 09:02:58,522 WARNING  sakura.tasks [11b1bea8] | tugas tidak ditemukan id=42
+2026-12-14 09:02:58,522 INFO     sakura.http [11b1bea8] | GET /v1/tasks/42 -> 404 (6.7 ms)
+2026-12-14 09:03:02,647 WARNING  sakura.tasks [2600dc02] | tugas tidak ditemukan id=404
+2026-12-14 09:03:02,647 INFO     sakura.http [2600dc02] | GET /v1/tasks/404 -> 404 (3.6 ms)
+2026-12-14 09:03:03,146 INFO     sakura.http [5fc1324e] | GET /v1/tasks/5 -> 200 (9.8 ms)
+2026-12-14 09:03:06,965 INFO     sakura.http [53c45125] | GET /v1/tasks/1 -> 200 (8.8 ms)
+2026-12-14 09:03:07,639 WARNING  sakura.tasks [3ca28815] | tugas tidak ditemukan id=42
+2026-12-14 09:03:07,639 INFO     sakura.http [3ca28815] | GET /v1/tasks/42 -> 404 (5.5 ms)
+2026-12-14 09:03:15,413 INFO     sakura.http [3eeb79e0] | GET /v1/tasks/2 -> 200 (2.4 ms)
+2026-12-14 09:03:22,973 WARNING  sakura.tasks [fda68080] | tugas tidak ditemukan id=404
+2026-12-14 09:03:22,973 INFO     sakura.http [fda68080] | GET /v1/tasks/404 -> 404 (9.9 ms)
+2026-12-14 09:03:25,797 INFO     sakura.http [857e55f6] | GET /v1/tasks/2 -> 200 (10.1 ms)
+2026-12-14 09:03:27,251 WARNING  sakura.tasks [4846e389] | tugas tidak ditemukan id=500
+2026-12-14 09:03:27,251 INFO     sakura.http [4846e389] | GET /v1/tasks/500 -> 404 (4.8 ms)
+2026-12-14 09:03:28,163 WARNING  sakura.tasks [e5ae9d13] | tugas tidak ditemukan id=77
+2026-12-14 09:03:28,163 INFO     sakura.http [e5ae9d13] | GET /v1/tasks/77 -> 404 (8.6 ms)
+2026-12-14 09:03:32,241 WARNING  sakura.tasks [800b08ea] | tugas tidak ditemukan id=500
+2026-12-14 09:03:32,241 INFO     sakura.http [800b08ea] | GET /v1/tasks/500 -> 404 (6.1 ms)
+2026-12-14 09:03:35,757 INFO     sakura.http [6a2b7614] | GET /v1/tasks/5 -> 200 (7.0 ms)
+2026-12-14 09:03:40,520 ERROR    sakura.db [a6b5c29e] | GET /v1/projects: 2003 (HY000): Can't connect to MySQL server on '127.0.0.1:3306'
+2026-12-14 09:03:40,520 INFO     sakura.http [a6b5c29e] | GET /v1/projects -> 500 (31.0 ms)
+2026-12-14 09:03:48,956 WARNING  sakura.tasks [80c1b3ed] | tugas tidak ditemukan id=500
+2026-12-14 09:03:48,956 INFO     sakura.http [80c1b3ed] | GET /v1/tasks/500 -> 404 (2.0 ms)
+2026-12-14 09:03:50,685 INFO     sakura.http [c1392428] | GET /v1/tasks/5 -> 200 (10.1 ms)
+2026-12-14 09:03:54,660 INFO     sakura.http [6dfe3838] | GET /v1/tasks/5 -> 200 (3.8 ms)
+2026-12-14 09:03:59,083 INFO     sakura.http [dbf6c443] | GET /v1/tasks/5 -> 200 (9.5 ms)
+2026-12-14 09:04:03,596 INFO     sakura.http [2cb0c6b2] | GET /v1/tasks/1 -> 200 (10.2 ms)
+2026-12-14 09:04:05,310 WARNING  sakura.tasks [1d6eb785] | tugas tidak ditemukan id=404
+2026-12-14 09:04:05,310 INFO     sakura.http [1d6eb785] | GET /v1/tasks/404 -> 404 (10.8 ms)
+2026-12-14 09:04:12,138 INFO     sakura.http [c6d29d80] | GET /v1/tasks/5 -> 200 (4.6 ms)
+2026-12-14 09:04:19,626 WARNING  sakura.tasks [bc3c7e71] | tugas tidak ditemukan id=77
+2026-12-14 09:04:19,626 INFO     sakura.http [bc3c7e71] | GET /v1/tasks/77 -> 404 (7.8 ms)
+2026-12-14 09:04:28,458 WARNING  sakura.tasks [b245427a] | tugas tidak ditemukan id=42
+2026-12-14 09:04:28,458 INFO     sakura.http [b245427a] | GET /v1/tasks/42 -> 404 (7.6 ms)
+2026-12-14 09:04:35,583 INFO     sakura.http [7b54e0d8] | GET /v1/tasks/5 -> 200 (10.5 ms)
+2026-12-14 09:04:40,792 INFO     sakura.http [c09d7dd9] | GET /v1/tasks/1 -> 200 (11.3 ms)
+2026-12-14 09:04:44,855 INFO     sakura.http [2646cd5e] | GET /v1/tasks/3 -> 200 (5.8 ms)
+2026-12-14 09:04:48,059 INFO     sakura.http [3bc6fe40] | GET /v1/tasks/1 -> 200 (3.2 ms)
+2026-12-14 09:04:53,204 WARNING  sakura.tasks [aa54fc37] | tugas tidak ditemukan id=404
+2026-12-14 09:04:53,204 INFO     sakura.http [aa54fc37] | GET /v1/tasks/404 -> 404 (9.3 ms)
+2026-12-14 09:04:59,810 WARNING  sakura.tasks [ec18fa35] | tugas tidak ditemukan id=500
+2026-12-14 09:04:59,810 INFO     sakura.http [ec18fa35] | GET /v1/tasks/500 -> 404 (8.5 ms)
+2026-12-14 09:05:07,724 WARNING  sakura.tasks [e22ee763] | tugas tidak ditemukan id=77
+2026-12-14 09:05:07,724 INFO     sakura.http [e22ee763] | GET /v1/tasks/77 -> 404 (4.6 ms)
+2026-12-14 09:05:08,323 INFO     sakura.http [30df8293] | GET /v1/tasks/3 -> 200 (5.1 ms)
+2026-12-14 09:05:09,619 WARNING  sakura.tasks [2a354a95] | tugas tidak ditemukan id=77
+2026-12-14 09:05:09,619 INFO     sakura.http [2a354a95] | GET /v1/tasks/77 -> 404 (4.9 ms)
+2026-12-14 09:05:14,723 WARNING  sakura.tasks [ff9cb896] | tugas tidak ditemukan id=77
+2026-12-14 09:05:14,723 INFO     sakura.http [ff9cb896] | GET /v1/tasks/77 -> 404 (11.9 ms)
+2026-12-14 09:05:20,918 WARNING  sakura.tasks [ef82c0e2] | tugas tidak ditemukan id=40
+2026-12-14 09:05:20,918 INFO     sakura.http [ef82c0e2] | GET /v1/tasks/40 -> 404 (3.1 ms)
+2026-12-14 09:05:21,614 WARNING  sakura.tasks [01174071] | tugas tidak ditemukan id=500
+2026-12-14 09:05:21,614 INFO     sakura.http [01174071] | GET /v1/tasks/500 -> 404 (8.8 ms)
+2026-12-14 09:05:26,310 INFO     sakura.http [e3cdb633] | GET /v1/tasks/3 -> 200 (6.3 ms)
+2026-12-14 09:05:31,735 INFO     sakura.http [ae9059d1] | GET /v1/tasks/1 -> 200 (8.0 ms)
+2026-12-14 09:05:38,259 INFO     sakura.http [ab23c9c6] | GET /v1/tasks/1 -> 200 (10.8 ms)
+2026-12-14 09:05:39,597 INFO     sakura.http [eb35a91b] | GET /v1/tasks/2 -> 200 (7.3 ms)
+2026-12-14 09:05:46,367 WARNING  sakura.tasks [14285319] | tugas tidak ditemukan id=42
+2026-12-14 09:05:46,367 INFO     sakura.http [14285319] | GET /v1/tasks/42 -> 404 (8.7 ms)
+2026-12-14 09:05:49,789 INFO     sakura.http [11522a19] | GET /v1/tasks/3 -> 200 (6.3 ms)
