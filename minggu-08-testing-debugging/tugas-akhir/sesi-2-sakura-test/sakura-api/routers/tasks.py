@@ -179,7 +179,7 @@ def daftar_task(
 
     where = "WHERE " + " AND ".join(syarat)
     sql = f"SELECT {KOLOM} FROM tasks {where} ORDER BY id LIMIT %s OFFSET %s"
-    params += [limit, max(offset - 1, 0)]
+    params += [limit, offset]
     return fetch_all(sql, tuple(params))
 
 @router.get("/{task_id:int}", response_model=Task)
@@ -240,13 +240,18 @@ def ubah_sebagian_task(body: TaskUpdate, task: TaskDep):
         changes = {
             kolom: [task[kolom], nilai]
             for kolom, nilai in perubahan.items()
+            if task[kolom] != nilai
         }
-        set_sql = ", ".join(f"{kolom} = %s" for kolom in perubahan)
-        jumlah = execute(
-            f"UPDATE tasks SET {set_sql} WHERE id = %s",
-            (*perubahan.values(), task["id"]),
-        )
-        if jumlah and changes:
+        if changes:
+            set_sql = ", ".join(f"{kolom} = %s" for kolom in perubahan if task[kolom] != perubahan[kolom])
+            nilai_sql = [nilai for kolom, nilai in perubahan.items() if task[kolom] != nilai]
+            jumlah = execute(
+                f"UPDATE tasks SET {set_sql} WHERE id = %s",
+                (*nilai_sql, task["id"]),
+            )
+        else:
+            jumlah = 0
+        if jumlah:
             catat(task["id"], "ubah", changes)
     return ambil_task(task["id"])
 
@@ -259,6 +264,7 @@ def hapus_task(task_id: int):
     )
     if jumlah == 0:
         raise HTTPException(404, f"Task {task_id} tidak ditemukan")
+    catat(task_id, "hapus", {})
 
 @router.post("/{task_id:int}/pulihkan", response_model=Task)
 def pulihkan_task(task: TaskSampahDep):

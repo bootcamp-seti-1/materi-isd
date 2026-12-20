@@ -86,7 +86,7 @@ def daftar_komentar(task_id: int):
     cari_task(task_id)
     return fetch_all(
         f"SELECT {KOLOM} FROM comments WHERE task_id = %s "
-        "ORDER BY created_at DESC, id DESC",
+        "ORDER BY created_at ASC, id ASC",
         (task_id,),
     )
 
