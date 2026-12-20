@@ -8,10 +8,13 @@ def test_soft_delete_detail_sampah_pemulihan_dan_ringkasan(client):
 
     assert hapus.status_code == 204
     assert detail.status_code == 404
+    assert daftar_sampah.status_code == 200
     assert [task["id"] for task in daftar_sampah.json()] == [1]
+    assert daftar_project.status_code == 200
     assert all(task["id"] != 1 for task in daftar_project.json())
     assert ringkasan.status_code == 200
     assert ringkasan.json() == {"project_id": 1, "todo": 1, "doing": 1, "done": 0}
+    assert ekspor.status_code == 200
     assert "1,1,Desain halaman utama" not in ekspor.text
 
     pulih = client.post("/v1/tasks/1/pulihkan")
@@ -52,6 +55,7 @@ def test_aktivitas_buat_ubah_hapus_dan_tidak_ubah_pada_patch(client):
     hapus = client.delete(f"/v1/tasks/{task_id}")
     aktivitas_hapus = client.get(f"/v1/tasks/{task_id}/activities")
     assert hapus.status_code == 204
+    assert aktivitas_hapus.status_code == 200
     assert any(item["action"] == "hapus" for item in aktivitas_hapus.json())
 
 
@@ -101,6 +105,7 @@ def test_validasi_komentar_field_asing_tipe_salah_dan_isi_kosong(client):
     })
     tipe = client.post("/v1/tasks/1/comments", json={"author": 123, "body": "Halo"})
     kosong = client.post("/v1/tasks/1/comments", json={"author": " ", "body": ""})
+    sesudah = client.get("/v1/tasks/1/comments")
 
     assert asing.status_code == 422
     assert asing.json()["detail"]
@@ -108,3 +113,5 @@ def test_validasi_komentar_field_asing_tipe_salah_dan_isi_kosong(client):
     assert tipe.json()["detail"]
     assert kosong.status_code == 422
     assert kosong.json()["errors"]
+    assert sesudah.status_code == 200
+    assert sesudah.json() == []

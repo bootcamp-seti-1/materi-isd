@@ -143,7 +143,7 @@ async def impor_tugas_csv(file: UploadFile = File(...)):
 
         data_valid.append(payload)
 
-    if kesalahan and not data_valid:
+    if kesalahan:
         raise HTTPException(status_code=422, detail={"kesalahan": kesalahan})
 
     sql = (
@@ -286,7 +286,7 @@ def ganti_label_task(body: TaskLabelsUpdate, task: TaskDep):
             tuple(label_ids),
         )
         ada_ids = {r["id"] for r in rows}
-        hilang = []
+        hilang = sorted(set(label_ids) - ada_ids)
         if hilang:
             raise HTTPException(400, f"Label ids tidak ditemukan: {hilang}")
 

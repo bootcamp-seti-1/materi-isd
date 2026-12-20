@@ -34,7 +34,7 @@ def ambil_statistik():
     for r in rows_projects:
         total = int(r["total"])
         selesai = int(r["selesai"])
-        persen = int((selesai / total) * 100) if total > 0 else 0
+        persen = round((selesai / total) * 100) if total > 0 else 0
         projects.append(
             {
                 "id": r["id"],
