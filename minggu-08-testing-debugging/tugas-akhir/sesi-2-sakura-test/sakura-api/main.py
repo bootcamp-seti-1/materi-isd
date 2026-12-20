@@ -1,9 +1,19 @@
+import logging
+import secrets
+
 import mysql.connector
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from routers import comments, labels, projects, statistik, tasks
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s %(name)s %(message)s",
+)
+
+logger_http = logging.getLogger("sakura.http")
 
 app = FastAPI(title="Sakura Tasks API", version="0.2.0")
 
@@ -18,13 +28,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def log_permintaan(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = secrets.token_hex(4)
+    logger_http.info(
+        "%s %s -> %s",
+        request.method,
+        request.url.path,
+        response.status_code,
+    )
+    return response
+
+
 @app.exception_handler(mysql.connector.Error)
 def database_bermasalah(request: Request, exc: mysql.connector.Error):
-    print(f"[DB ERROR] {request.method} {request.url.path}: {exc}")
+    logger_http.exception("[DB ERROR] %s %s", request.method, request.url.path)
     return JSONResponse(
         status_code=500,
         content={"detail": "Terjadi masalah di database. Coba lagi nanti."},
     )
+
 
 @app.get("/")
 def beranda():

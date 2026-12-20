@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, HTTPException, Path, Query, Response, UploadFile
@@ -8,6 +9,8 @@ from pydantic import ValidationError
 
 from db import execute, fetch_all, fetch_one, insert, transaksi
 from schemas import Activity, Label, Status, Task, TaskCreate, TaskLabelsUpdate, TaskUpdate
+
+logger = logging.getLogger("sakura.tasks")
 
 router = APIRouter(prefix="/v1/tasks", tags=["tasks"])
 
@@ -21,6 +24,7 @@ def ambil_task(task_id: int) -> dict:
         (task_id,),
     )
     if task is None:
+        logger.warning("tugas tidak ditemukan id=%s", task_id)
         raise HTTPException(404, f"Task {task_id} tidak ditemukan")
     return task
 
@@ -31,6 +35,7 @@ def ambil_task_sampah(task_id: int) -> dict:
         (task_id,),
     )
     if task is None:
+        logger.warning("tugas tidak ditemukan id=%s", task_id)
         raise HTTPException(404, f"Task {task_id} tidak ada di sampah")
     return task
 
@@ -144,6 +149,7 @@ async def impor_tugas_csv(file: UploadFile = File(...)):
         data_valid.append(payload)
 
     if kesalahan:
+        logger.warning("impor ditolak kesalahan=%s", kesalahan)
         raise HTTPException(status_code=422, detail={"kesalahan": kesalahan})
 
     sql = (
@@ -158,6 +164,7 @@ async def impor_tugas_csv(file: UploadFile = File(...)):
     with transaksi() as cur:
         cur.executemany(sql, rows_params)
 
+    logger.info("impor selesai jumlah=%s", len(data_valid))
     return {"diimpor": len(data_valid)}
 
 
@@ -205,6 +212,7 @@ def buat_task(body: TaskCreate):
         "VALUES (%s, %s, %s, %s, %s)",
         (body.project_id, body.title, body.status, body.priority, body.due_date),
     )
+    logger.info("tugas dibuat id=%s project=%s", id_baru, body.project_id)
     catat(id_baru, "buat", {})
     return ambil_task(id_baru)
 
@@ -263,12 +271,15 @@ def hapus_task(task_id: int):
         (task_id,),
     )
     if jumlah == 0:
+        logger.warning("tugas tidak ditemukan id=%s", task_id)
         raise HTTPException(404, f"Task {task_id} tidak ditemukan")
+    logger.info("tugas dipindah ke sampah id=%s", task_id)
     catat(task_id, "hapus", {})
 
 @router.post("/{task_id:int}/pulihkan", response_model=Task)
 def pulihkan_task(task: TaskSampahDep):
     execute("UPDATE tasks SET deleted_at = NULL WHERE id = %s", (task["id"],))
+    logger.info("tugas dipulihkan id=%s", task["id"])
     return ambil_task(task["id"])
 
 @router.get("/{task_id:int}/labels", response_model=list[Label])
