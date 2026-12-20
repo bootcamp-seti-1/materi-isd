@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 sesi-1-ctfd/soal-08/repo/
 .venv/
+.env.test
