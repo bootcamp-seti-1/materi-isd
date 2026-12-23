@@ -2,6 +2,8 @@
 
 Ikuti langkahnya berurutan, ketik persis, dan cocokkan hasilmu di setiap titik cek. Penjelasan disampaikan trainer sambil mengetik.
 
+Langkah yang judulnya memuat kata **Percobaan** atau **Eksperimen** (C5 dan F6) hanya untuk melihat sendiri cara kerja Docker. Isinya tidak dipakai di bagian berikutnya dan tidak di-commit.
+
 **Minggu 9** (Docker, Deployment, dan CI/CD Dasar) · Hari 1 dari 3 · Selasa 22 Desember 2026 · sekitar 2 jam
 
 ## Hasil akhir yang dikejar hari ini
@@ -12,7 +14,7 @@ seti-isd-materi/minggu-09-docker-cicd/P03/   (ganti P03 dengan ID-mu)
     Dockerfile        resep image API
     .dockerignore     berkas yang tidak ikut ke image
     db.py             port database bisa diatur lewat DB_PORT
-    main.py           asal CORS bisa diatur lewat CORS_ORIGINS
+    main.py           CORS mengizinkan localhost:8080
   web/
     Dockerfile        dua tahap: build React, sajikan dengan nginx
     nginx.conf
@@ -259,13 +261,45 @@ docker start sakura-db
 docker exec -it sakura-db mysql -uroot -prahasia sakura_db -e "SELECT COUNT(*) FROM tasks"
 ```
 
-Lalu hapus, dan perhatikan datanya:
+Sekarang **hapus** containernya dan lihat apa yang terjadi pada datanya. Kita akan membuatnya lagi dari nol, jadi tidak ada yang rusak permanen:
 
 ```text
 docker rm -f sakura-db
 ```
 
-Jalankan ulang perintah di B1, lalu tanyakan `SHOW TABLES`: **tabelnya hilang**. Itu pelajaran penting: **container itu fana**. Data yang harus bertahan butuh **volume** (Bagian F). Kita menyisakan container ini untuk Bagian D, jadi buat lagi isinya dengan perintah `docker exec -i ... < db/...` di B3 (skema, data awal, migrasi).
+Buat container baru dengan perintah yang sama persis seperti B1:
+
+```text
+docker run --name sakura-db -e MYSQL_ROOT_PASSWORD=rahasia -e MYSQL_DATABASE=sakura_db -p 3307:3306 -d mysql:8.4
+```
+
+Tunggu sampai `docker logs sakura-db` menampilkan `ready for connections` (sekitar 20–40 detik), lalu:
+
+```text
+docker exec -it sakura-db mysql -uroot -prahasia sakura_db -e "SHOW TABLES"
+```
+
+**Yang harus muncul di layar:** kosong. **Tabelnya hilang**, padahal nama containernya sama. Itu pelajaran penting: **container itu fana**. Data yang harus bertahan butuh **volume** (Bagian F).
+
+**Pulihkan isinya** karena container ini kita pakai lagi di Bagian D. Dari folder `P03`, jalankan tiga perintah ini (sama seperti di B3):
+
+```text
+docker exec -i sakura-db mysql -uroot -prahasia sakura_db < db/schema.sql
+```
+
+```text
+docker exec -i sakura-db mysql -uroot -prahasia sakura_db < db/seed.sql
+```
+
+```text
+for f in db/migrations/*.sql; do docker exec -i sakura-db mysql -uroot -prahasia sakura_db < "$f"; done
+```
+
+```text
+docker exec -it sakura-db mysql -uroot -prahasia sakura_db -e "SELECT COUNT(*) AS jumlah FROM tasks"
+```
+
+**Yang harus muncul di layar:** `jumlah` bernilai `8` lagi. Container sudah pulih dan siap dipakai di Bagian D.
 
 ### B5 — Catatan
 
@@ -273,7 +307,7 @@ Buat `docker-catatan.md` (di folder `P03`-mu) dan tulis: (1) perintah B1 beserta
 
 ### Titik cek B
 
-- [ ] Container `sakura-db` berjalan dan `jumlah` tugas bernilai 8
+- [ ] Container `sakura-db` berjalan (setelah dibuat ulang di B4) dan `jumlah` tugas bernilai 8
 - [ ] Aku bisa membedakan `docker stop`, `docker rm`, dan `docker rm -f`
 - [ ] Aku melihat sendiri data hilang bersama container
 - [ ] Catatan B5 tertulis
@@ -398,15 +432,37 @@ docker images sakura-api
 
 Catat ukurannya di catatan B5.
 
-### C5 — Lihat efek cache
+### C5 — Percobaan: lihat efek cache
 
-Ubah satu baris komentar di `api/main.py`, lalu bangun ulang:
+> **Ini percobaan, bukan bagian aplikasi.** Tujuannya hanya melihat sendiri cara kerja cache build. Perubahan di langkah ini **tidak** dipakai di bagian berikutnya dan **tidak boleh di-commit**. Kalau waktumu mepet, boleh dilewati; bagian D tidak bergantung padanya.
+
+**Percobaan 1 — ubah kode, dependensi tetap di-cache.**
+
+1. Buka `api/main.py`, tambahkan satu baris komentar di mana saja, misalnya `# coba cache`. Simpan.
+2. Bangun ulang:
 
 ```text
 docker build -t sakura-api:dev .
 ```
 
-**Yang harus muncul di layar:** langkah `uv sync` bertuliskan `CACHED` (tidak dijalankan ulang); hanya `COPY . .` yang diulang. Bangunnya selesai dalam detik. Sekarang ubah satu paket di `pyproject.toml` (mis. tambahkan spasi kosong; jangan ubah versi) dan bangun ulang: lapisan `COPY pyproject.toml uv.lock` berubah sehingga `uv sync` ikut **diulang** (urutan Dockerfile menentukan cache). Kembalikan perubahannya.
+**Yang harus muncul di layar:** langkah `uv sync` bertuliskan `CACHED` (tidak dijalankan ulang), dan hanya `COPY . .` yang diproses lagi. Bangunnya selesai dalam hitungan detik.
+
+**Percobaan 2 — ubah dependensi, cache tidak terpakai.**
+
+1. Buka `api/pyproject.toml`, tambahkan satu baris kosong di akhir file. Simpan. Jangan ubah versi paket.
+2. Bangun ulang dengan perintah yang sama.
+
+**Yang harus muncul di layar:** langkah `uv sync` **tidak** bertuliskan `CACHED`; paket dipasang ulang dan bangunnya lebih lama.
+
+**Kenapa begitu:** Docker membangun image per baris Dockerfile dan memakai ulang hasil baris selama masukannya tidak berubah. Begitu satu baris berubah, semua baris di bawahnya diulang. Karena itu `COPY pyproject.toml uv.lock` + `uv sync` ditaruh **sebelum** `COPY . .`: kode sering berubah, dependensi jarang.
+
+**Bersihkan:** hapus komentar dan baris kosong yang tadi kamu tambahkan di `main.py` dan `pyproject.toml`, lalu pastikan tidak ada yang tersisa:
+
+```text
+git status
+```
+
+**Yang harus muncul di layar:** `main.py` dan `pyproject.toml` tidak tercantum sebagai berubah.
 
 ### Titik cek C
 
@@ -433,22 +489,23 @@ DB_CONFIG = {
 }
 ```
 
-**Asal-usul CORS yang bisa diatur.** Web nanti disajikan dari `http://localhost:8080`, bukan 5173. Di `api/main.py`, tambahkan `import os` di bagian impor, lalu **ganti** `allow_origins=[...]` pada `CORSMiddleware` menjadi:
+**Izinkan web di port 8080.** Web nanti disajikan dari `http://localhost:8080` (bukan 5173), dan API hanya menerima permintaan dari alamat yang terdaftar di CORS. Di `api/main.py`, pada `allow_origins=[...]` di `CORSMiddleware`, **tambahkan satu baris** `"http://localhost:8080",` di dalam daftarnya. Hasilnya:
 
 ```python
-ASAL_BOLEH = os.environ.get(
-    "CORS_ORIGINS", "http://localhost:5173,http://localhost:4173"
-).split(",")
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ASAL_BOLEH,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://localhost:8080",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 ```
 
-Bila `CORS_ORIGINS` tidak diatur, perilaku lama (untuk pengembangan lokal) tetap berlaku. Pola ini, **nilai bawaan aman + penggantian lewat lingkungan**, akan sering kamu pakai.
+Hanya itu perubahannya di `main.py`; tidak perlu `import` baru. Kalau lupa, web di port 8080 tampil tetapi daftar tugasnya kosong dan Console browser berisi error `CORS`.
 
 ### D2 — Memberi konfigurasi ke container
 
@@ -458,7 +515,7 @@ Image `sakura-api:dev` dibangun di Bagian C, **sebelum** kamu mengubah `db.py` d
 docker build -t sakura-api:dev .
 ```
 
-Pastikan `sakura-db` masih berjalan (`docker ps`; bila belum ada, buat lagi seperti B1 dan B3), lalu:
+Pastikan `sakura-db` masih berjalan dan berisi 8 tugas (`docker ps`; bila belum ada, ulangi B1 dan B3), lalu:
 
 ```text
 docker run --rm -p 8000:8000 --add-host=host.docker.internal:host-gateway -e DB_HOST=host.docker.internal -e DB_PORT=3307 -e DB_USER=root -e DB_PASSWORD=rahasia -e DB_NAME=sakura_db sakura-api:dev
@@ -501,7 +558,7 @@ Tidak perlu PR. Pastikan `git log --oneline -1` menampilkan commit barumu dan co
 ### Titik cek D
 
 - [ ] API di container menjawab `curl` dari database di container
-- [ ] `db.py` membaca `DB_PORT` dan `main.py` membaca `CORS_ORIGINS` dengan nilai bawaan aman
+- [ ] `db.py` membaca `DB_PORT` dan `main.py` mengizinkan `http://localhost:8080` di CORS
 - [ ] Commit `feat(api)` sudah di-push ke branch `docker-<id>`
 - [ ] Aku bisa menjelaskan kenapa container tidak bisa memakai `localhost` untuk menjangkau database di container lain
 
@@ -601,13 +658,19 @@ Buka `http://localhost:8080` di browser.
 
 **Yang harus muncul di layar:** halaman Sakura Tasks tampil. Daftar tugas **belum muncul** bila API belum berjalan atau CORS belum mengizinkan `http://localhost:8080`; itu akan beres di Compose (Bagian F). Hentikan dengan `Ctrl+C`.
 
-Bandingkan ukuran:
+Bandingkan ukuran dua image. Keduanya sudah ada di komputermu: `sakura-web` adalah hasil akhir build, dan `node:22-alpine` adalah image tahap 1 yang diunduh otomatis saat build.
 
 ```text
 docker images sakura-web
 ```
 
-Catat ukurannya. Bandingkan dengan `node:22-alpine` (`docker images node`): image akhirmu **tidak membawa Node**, sehingga jauh lebih kecil dari tahap build.
+```text
+docker images node
+```
+
+**Yang harus muncul di layar:** dua baris dengan kolom `SIZE`. Ukuran `sakura-web` **lebih kecil** daripada `node:22-alpine` (kira-kira puluhan MB berbanding ratusan MB; angka pastinya bisa berbeda di tiap komputer).
+
+**Kenapa begitu:** tahap 1 butuh Node untuk membangun web, tetapi tahap 2 hanya mengambil folder `dist` hasil build, sehingga Node dan `node_modules` **tidak ikut** ke image akhir. Catat kedua ukuran itu di `docker-catatan.md`.
 
 ### E4 — Kirim pekerjaanmu
 
@@ -710,7 +773,6 @@ services:
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       DB_NAME: ${MYSQL_DATABASE}
-      CORS_ORIGINS: http://localhost:8080
       LOG_LEVEL: INFO
     ports:
       - "8000:8000"
@@ -860,7 +922,7 @@ docker history p03-api
 | `api` mati dengan `KeyError: 'DB_USER'` | `.env` akar folder P03 tidak ada atau variabel tidak terisi | `cp .env.example .env` dan isi; `docker compose config` menampilkan hasil substitusi |
 | `api` mati dengan `Can't connect to MySQL server on 'db'` | Database belum siap, atau `DB_HOST` bukan `db` | Pastikan `depends_on ... service_healthy`; `docker compose logs db` |
 | Database tidak berisi tabel | Skrip inisialisasi hanya jalan pada volume **kosong** | `docker compose down -v` lalu `up` |
-| Web menampilkan daftar kosong dan Console berisi `CORS` | `CORS_ORIGINS` tidak memuat `http://localhost:8080` | Periksa `environment:` layanan `api` |
+| Web menampilkan daftar kosong dan Console berisi `CORS` | `allow_origins` di `api/main.py` tidak memuat `http://localhost:8080` | Tambahkan alamat itu (langkah D1), lalu `docker compose up --build` |
 | Web masih memanggil alamat lama setelah mengubah `VITE_API_URL` | Nilainya tertanam saat build | `docker compose build web` atau `up --build` |
 | `Access denied for user 'sakura'` | Password di `.env` diubah setelah volume dibuat | `docker compose down -v` (data hilang) lalu `up` |
 
