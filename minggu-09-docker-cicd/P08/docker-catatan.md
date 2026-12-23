@@ -116,3 +116,8 @@ for f in db/migrations/*.sql; do
     mysql -uroot sakura_db < "$f" || break
 done
 ```
+
+docker images sakura-web
+                                                                                           i Info →   U  In Use
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+sakura-web:dev   139a3c4450e1        103MB         28.9MB    U   
