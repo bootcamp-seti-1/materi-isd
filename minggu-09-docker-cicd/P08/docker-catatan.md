@@ -100,15 +100,19 @@ agam@Pili:/mnt/d/bootcamp-seti/software/materi-isd/minggu-09-docker-cicd/P08/api
 IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
 sakura-api:dev   e2271c89d71c        400MB         97.5MB        
 
-## membuat db
+## menjalankan db
 ```bash
 docker run --rm -p 8000:8000 --add-host=host.docker.internal:host-gateway -e DB_HOST=host.docker.internal -e DB_PORT=3307 -e DB_USER=root -e DB_PASSWORD=sakura123 -e DB_NAME=sakura_db sakura-api:dev
 ```
 
+## membuat db
+```bash
+docker run --name sakura_p08_docker -e MYSQL_ROOT_PASSWORD=sakura123 -e MYSQL_DATABASE=sakura_db -p 3307:3306 -d mysql:8.4
+```
+
 ## mengisi db
 ```bash
-docker exec -i sakura_p08_docker 
-mysql -uroot -psakura123 sakura_db < db/schema.sql
+docker exec -i sakura_p08_docker mysql -uroot -psakura123 sakura_db < db/schema.sql
 docker exec -i sakura_p08_docker mysql -uroot -psakura123 sakura_db < db/seed.sql 
 for f in db/migrations/*.sql; do
   echo "Menjalankan $f"
@@ -121,3 +125,5 @@ docker images sakura-web
                                                                                            i Info →   U  In Use
 IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
 sakura-web:dev   139a3c4450e1        103MB         28.9MB    U   
+
+prompt docker compose down -v untuk menghapus volume yang ditambahkan agar kemabali seperti semula
