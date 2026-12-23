@@ -18,6 +18,8 @@ minggu-09-docker-cicd/P03/
   deploy.md                     catatanmu: cara rilis, sebar, dan rollback
 ```
 
+> **`P03` dan `p03` di lembar ini hanya contoh.** Ganti dengan **ID-mu** di semua perintah dan berkas, sama seperti Hari 1. Contoh untuk ID `P09`: folder `P09`, branch `docker-p09`, nama proyek `p09ci`, image `p09-api` dan `p09-web`. Huruf besar untuk nama folder, huruf kecil untuk nama branch, proyek, dan image (Docker mewajibkan huruf kecil).
+
 ## Persiapan sebelum mulai
 
 - [ ] Kamu berada di branch `docker-<id>` dan `docker compose up --build` dari folder `P03` menjalankan aplikasi (hasil Hari 1)
@@ -65,7 +67,21 @@ Pastikan pytest ada di proyek ini. Perintah ini aman dijalankan walau pytest sud
 uv add --dev pytest httpx pytest-cov
 ```
 
-Buat folder tes bila belum ada, lalu berkas barunya:
+Beritahu pytest di mana kode API berada, supaya `from schemas import ...` bisa ditemukan. Periksa dulu apakah pengaturannya sudah ada:
+
+```text
+grep -n "pytest.ini_options" pyproject.toml
+```
+
+Bila **ada keluaran** (satu baris), pengaturan sudah ada: lewati. Bila **kosong**, buka `pyproject.toml` dan tambahkan di baris **paling bawah** (jangan menambah bila sudah ada, karena bagian yang dobel membuat berkas rusak):
+
+```toml
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+```
+
+Buat folder tes bila belum ada, lalu berkas barunya (pastikan kamu masih di folder `api`, bukan di dalam `tests`):
 
 ```text
 mkdir -p tests
@@ -99,7 +115,7 @@ def test_judul_terlalu_pendek_ditolak():
 
 | Bagian | Penjelasan |
 | --- | --- |
-| `from schemas import TaskCreate` | Memakai aturan validasi tugas yang sudah ada di `api/schemas.py`; tidak butuh database |
+| `from schemas import TaskCreate` | Memakai aturan validasi tugas yang sudah ada di `api/schemas.py`; tidak butuh database. Bisa ditemukan karena `pythonpath = ["."]` memasukkan folder `api` ke jalur impor |
 | `def test_...` | pytest menjalankan setiap fungsi berawalan `test_` di berkas berawalan `test_` |
 | `assert ...` | Bila ungkapan ini salah, tes **gagal** (merah) |
 | `pytest.raises(ValidationError)` | Tes lulus bila kode di dalamnya **melempar** galat itu; judul `"ab"` (kurang dari 3 huruf) memang harus ditolak |
@@ -255,7 +271,7 @@ git commit -m "ci: tambah skrip CI lokal (tes, lint, build, uji asap)"
 ```
 
 ```text
-git push -u origin docker-p03
+git push -u origin HEAD
 ```
 
 Tidak perlu PR. Pastikan `git log --oneline -1` menampilkan commit barumu. Berkas `.env` **tidak** ikut (cek dengan `git status`). Folder `web/dist` adalah hasil build dan juga tidak ikut, karena kamu menyebutkan berkas satu per satu di `git add`.
@@ -622,6 +638,7 @@ Pastikan `git status` tidak menampilkan `api/main.py` (sudah dikembalikan) dan t
 | --- | --- | --- |
 | `./ci.sh: Permission denied` | Belum diberi izin jalan | `chmod +x ci.sh` (dan `rilis.sh`) |
 | `bad interpreter: /bin/bash^M` | Berkas tersimpan dengan akhir baris Windows | `sed -i 's/\r$//' ci.sh rilis.sh` |
+| `ModuleNotFoundError: No module named 'schemas'` saat `uv run pytest` | `pyproject.toml` belum punya `[tool.pytest.ini_options]` dengan `pythonpath = ["."]` | Tambahkan bagian itu (lihat H2), lalu jalankan dari folder `api` |
 | `uv: command not found` atau `npm: command not found` | Alat belum terpasang di terminal WSL | Pasang seperti di Minggu 7 dan 8 |
 | Langkah 5 gagal: `port is already allocated` | Aplikasi Hari 1 atau program lain masih memakai 8000/8080 | `docker compose down` di `P03`; periksa `docker ps` |
 | Langkah 5: `API tidak menjawab` | API gagal start | Jalankan `docker compose -p p03ci up` tanpa `-d` dan baca lognya |
