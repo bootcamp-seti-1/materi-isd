@@ -1,7 +1,8 @@
-*JANGAN-DI-PUSH*
+# JANGAN-DI-PUSH
 __pycache__/
 *.pyc
 .env
+.env.*
 .venv/
 .vscode/
 node_modules/
