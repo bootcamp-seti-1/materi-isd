@@ -10,6 +10,7 @@ Kemarin aplikasi berjalan di Docker dengan satu perintah. Hari ini kita menambah
 
 ```text
 minggu-09-docker-cicd/P03/
+  api/tests/test_dasar.py       tes pertamamu (dua tes validasi tugas)
   ci.sh                         pipeline CI: tes, lint, build, uji asap
   rilis.sh                      rilis: CI hijau, lalu image bertanda versi ke registry
   docker-compose.deploy.yml     Compose yang memakai image jadi dari registry
@@ -50,7 +51,82 @@ tes API  ->  lint web  ->  build web  ->  bangun image  ->  jalankan semua dan c
 
 Itulah sebuah **pipeline**: langkah berurutan, dan kegagalan menghentikan semuanya.
 
-### H2 — Menulis `ci.sh`
+### H2 — Menulis tes pertamamu
+
+Pipeline butuh sesuatu untuk dijaga. Kita buat satu berkas tes **baru** yang sederhana, milikmu sendiri. Dari folder `P03`:
+
+```text
+cd api
+```
+
+Pastikan pytest ada di proyek ini. Perintah ini aman dijalankan walau pytest sudah terpasang (tidak ada yang berubah); kalau belum ada, pytest dipasang dan dicatat di `pyproject.toml` dan `uv.lock`:
+
+```text
+uv add --dev pytest httpx pytest-cov
+```
+
+Buat folder tes bila belum ada, lalu berkas barunya:
+
+```text
+mkdir -p tests
+```
+
+```text
+code tests/test_dasar.py
+```
+
+**File:** `api/tests/test_dasar.py`
+
+**Isi file:**
+
+```python
+import pytest
+from pydantic import ValidationError
+
+from schemas import TaskCreate
+
+
+def test_tugas_baru_punya_nilai_bawaan():
+    tugas = TaskCreate(project_id=1, title="Belajar CI")
+    assert tugas.status == "todo"
+    assert tugas.priority == 2
+
+
+def test_judul_terlalu_pendek_ditolak():
+    with pytest.raises(ValidationError):
+        TaskCreate(project_id=1, title="ab")
+```
+
+| Bagian | Penjelasan |
+| --- | --- |
+| `from schemas import TaskCreate` | Memakai aturan validasi tugas yang sudah ada di `api/schemas.py`; tidak butuh database |
+| `def test_...` | pytest menjalankan setiap fungsi berawalan `test_` di berkas berawalan `test_` |
+| `assert ...` | Bila ungkapan ini salah, tes **gagal** (merah) |
+| `pytest.raises(ValidationError)` | Tes lulus bila kode di dalamnya **melempar** galat itu; judul `"ab"` (kurang dari 3 huruf) memang harus ditolak |
+
+Jalankan:
+
+```text
+uv run pytest -q
+```
+
+**Yang harus muncul di layar:** `12 passed` (10 tes bawaan hasil salinan Hari 1 ditambah 2 tesmu). Bila folder tesmu tadinya kosong, `2 passed`. Yang penting tidak ada `failed`.
+
+Simpan:
+
+```text
+cd ..
+```
+
+```text
+git add api/tests/test_dasar.py api/pyproject.toml api/uv.lock
+```
+
+```text
+git commit -m "test: tambah tes dasar untuk validasi tugas"
+```
+
+### H3 — Menulis `ci.sh`
 
 **Ketik di terminal:**
 
@@ -107,7 +183,7 @@ chmod +x ci.sh
 | --- | --- |
 | `set -e` | **Inti pipeline**: skrip berhenti seketika begitu ada perintah yang gagal (kode keluar bukan 0) |
 | `(cd api && ...)` | Tanda kurung menjalankan perintah di subshell, jadi `cd` tidak mengubah folder skrip |
-| `uv run pytest -q` | Tes unit API. Memakai database palsu (`tests/conftest.py`), jadi tidak butuh MySQL |
+| `uv run pytest -q` | Menjalankan semua tes API, termasuk `test_dasar.py` buatanmu. Tes ini memakai database palsu atau tidak memakai database sama sekali, jadi tidak butuh MySQL |
 | `npm ci` | Memasang ulang persis sesuai `package-lock.json`, seperti mesin bersih |
 | `npm run lint -- src` | Memeriksa kode di `src` saja (tanda `--` meneruskan `src` ke linter). Yang menggagalkan hanya *error*; *warning* tetap hijau |
 | `docker compose -p p03ci ...` | `-p p03ci` memberi **nama proyek terpisah**, jadi uji asap tidak menyentuh container dan database latihanmu |
@@ -115,13 +191,13 @@ chmod +x ci.sh
 | `up -d --wait` | Menjalankan semua layanan dan menunggu sampai siap |
 | Perulangan `curl -sf` | **Uji asap**: apakah API benar-benar menjawab. Mencoba sampai 30 kali tiap 2 detik |
 
-### H3 — Menjalankan CI
+### H4 — Menjalankan CI
 
 ```text
 ./ci.sh
 ```
 
-**Yang harus muncul di layar:** lima judul `== 1/5 ...` sampai `== 5/5 ...` berurutan; `10 passed` di langkah 1; satu *warning* `set-state-in-effect` di `TrashPage.jsx` pada langkah 2 (itu **bukan** error, abaikan); lalu `CI HIJAU` di akhir. Pertama kali bisa 1–4 menit, berikutnya sekitar setengah menit karena cache.
+**Yang harus muncul di layar:** lima judul `== 1/5 ...` sampai `== 5/5 ...` berurutan; `12 passed` di langkah 1 (atau `2 passed` bila tes bawaan tidak ada); satu *warning* `set-state-in-effect` di `TrashPage.jsx` pada langkah 2 (itu **bukan** error, abaikan); lalu `CI HIJAU` di akhir. Pertama kali bisa 1–4 menit, berikutnya sekitar setengah menit karena cache.
 
 Periksa bahwa container uji sudah hilang:
 
@@ -131,18 +207,18 @@ docker ps -a
 
 **Yang harus muncul di layar:** tidak ada container berawalan `p03ci-`.
 
-### H4 — Percobaan: membuat CI merah
+### H5 — Percobaan: membuat CI merah
 
 > **Ini percobaan, bukan bagian aplikasi.** Tujuannya melihat sendiri pipeline berhenti saat ada yang merah. Perubahan di langkah ini **dikembalikan** di akhir dan **tidak boleh di-commit**. Kalau waktu mepet, boleh dilewati.
 
-1. Buka `api/tests/test_tasks.py`. Di baris 6, ubah `== 200` menjadi `== 201`. Simpan.
+1. Buka `api/tests/test_dasar.py`. Pada `assert tugas.status == "todo"`, ubah `"todo"` menjadi `"done"`. Simpan.
 2. Jalankan lagi:
 
 ```text
 ./ci.sh
 ```
 
-**Yang harus muncul di layar:** langkah 1 menampilkan `FAILED tests/test_tasks.py::test_detail_task_ditemukan - assert 200 == 201` dan `1 failed, 9 passed`. Skrip **berhenti di situ**: judul `== 2/5` **tidak pernah muncul**. Periksa kode keluarnya:
+**Yang harus muncul di layar:** langkah 1 menampilkan `FAILED tests/test_dasar.py::test_tugas_baru_punya_nilai_bawaan` dan `1 failed`. Skrip **berhenti di situ**: judul `== 2/5` **tidak pernah muncul**. Periksa kode keluarnya:
 
 ```text
 echo $?
@@ -153,22 +229,22 @@ echo $?
 3. **Kembalikan** perubahannya:
 
 ```text
-git restore api/tests/test_tasks.py
+git restore api/tests/test_dasar.py
 ```
 
 ```text
 git status
 ```
 
-**Yang harus muncul di layar:** `test_tasks.py` tidak tercantum sebagai berubah.
+**Yang harus muncul di layar:** `test_dasar.py` tidak tercantum sebagai berubah.
 
 Pelajarannya: CI yang tidak pernah merah belum terbukti berguna. Kamu baru melihat ia **menjaga**.
 
-### H5 — Dalam praktik (dibahas trainer)
+### H6 — Dalam praktik (dibahas trainer)
 
 Pada proyek tim sungguhan, pipeline ini dijalankan **otomatis oleh server** pada setiap *pull request* dan setiap push ke `main`. Di pengaturan repo, aturan **Require status checks to pass before merging** membuat PR yang merah **tidak bisa di-merge**. Konsepnya sama dengan yang kamu lakukan sekarang: **merah berarti jangan digabung.** Bedanya hanya siapa yang menjalankan dan kapan. Itu kita lihat di J8.
 
-### H6 — Kirim pekerjaanmu
+### H7 — Kirim pekerjaanmu
 
 ```text
 git add ci.sh .env.example
@@ -186,10 +262,11 @@ Tidak perlu PR. Pastikan `git log --oneline -1` menampilkan commit barumu. Berka
 
 ### Titik cek H
 
+- [ ] `uv run pytest -q` lulus dan `test_dasar.py` sudah di-commit
 - [ ] `./ci.sh` berjalan sampai `CI HIJAU` dan tidak ada container `p03ci-` yang tersisa
 - [ ] Aku bisa menjelaskan fungsi `set -e` dan kenapa uji asap memakai nama proyek `p03ci`
 - [ ] Aku melihat pipeline berhenti di langkah 1 saat tes sengaja dirusak, dan `echo $?` bernilai `1`
-- [ ] `test_tasks.py` sudah dikembalikan (tidak muncul di `git status`)
+- [ ] `test_dasar.py` sudah dikembalikan (tidak muncul di `git status`)
 - [ ] Commit `ci:` sudah di-push ke branch `docker-<id>`
 
 ---
