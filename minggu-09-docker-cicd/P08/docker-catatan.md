@@ -127,3 +127,41 @@ IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
 sakura-web:dev   139a3c4450e1        103MB         28.9MB    U   
 
 prompt docker compose down -v untuk menghapus volume yang ditambahkan agar kemabali seperti semula
+
+
+agam@Pili:/mnt/d/bootcamp-seti/software/materi-isd/minggu-09-docker-cicd/P08$ docker compose exec api env
+PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOSTNAME=9924fb0524e7
+TERM=xterm
+CORS_ORIGINS=http://localhost:8080
+DB_HOST=db
+DB_NAME=sakura_db
+DB_PASSWORD=sakura123
+DB_USER=sakura_p08_docker
+LOG_LEVEL=INFO
+LANG=C.UTF-8
+GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+PYTHON_VERSION=3.12.16
+PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c
+PYTHONUNBUFFERED=1
+HOME=/root
+agam@Pili:/mnt/d/bootcamp-seti/software/materi-isd/minggu-09-docker-cicd/P08$ docker history p08-api
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+030be7c85815   23 minutes ago   CMD ["fastapi" "run" "main.py" "--host" "0.0…   0B        buildkit.dockerfile.v0
+<missing>      23 minutes ago   EXPOSE 8000/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      23 minutes ago   ENV PATH=/app/.venv/bin:/usr/local/bin:/usr/…   0B        buildkit.dockerfile.v0
+<missing>      23 minutes ago   COPY . . # buildkit                             77.8kB    buildkit.dockerfile.v0
+<missing>      23 minutes ago   RUN /bin/sh -c uv sync --frozen --no-dev --n…   124MB     buildkit.dockerfile.v0
+<missing>      23 minutes ago   COPY pyproject.toml uv.lock ./ # buildkit       381kB     buildkit.dockerfile.v0
+<missing>      24 hours ago     WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      24 hours ago     COPY /uv /usr/local/bin/uv # buildkit           43.7MB    buildkit.dockerfile.v0
+<missing>      4 days ago       CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      4 days ago       ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago       # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
