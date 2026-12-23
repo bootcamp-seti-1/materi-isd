@@ -8,10 +8,12 @@ from contextlib import contextmanager
 # Password tidak lagi ditulis di kode, jadi aman di-push ke GitHub.
 DB_CONFIG = {
     "host": os.environ.get("DB_HOST", "127.0.0.1"),
+    "port": int(os.environ.get("DB_PORT", "3306")),
     "user": os.environ["DB_USER"],
     "password": os.environ["DB_PASSWORD"],
     "database": os.environ.get("DB_NAME", "sakura_db"),
 }
+
 
 
 def get_connection():

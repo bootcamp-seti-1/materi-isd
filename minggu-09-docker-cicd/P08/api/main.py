@@ -1,22 +1,25 @@
+import os
+
 import mysql.connector
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from routers import comments, labels, projects, statistik, tasks
-
+# tes
 app = FastAPI(title="Sakura Tasks API", version="0.2.0")
+
+ASAL_BOLEH = os.environ.get(
+    "CORS_ORIGINS", "http://localhost:5173,http://localhost:4173"
+).split(",")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:4173",
-    ],
+    allow_origins=ASAL_BOLEH,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 @app.exception_handler(mysql.connector.Error)
 def database_bermasalah(request: Request, exc: mysql.connector.Error):
