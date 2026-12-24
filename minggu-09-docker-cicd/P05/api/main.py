@@ -10,7 +10,7 @@ from routers import comments, labels, projects, statistik, tasks
 app = FastAPI(title="Sakura Tasks API", version="0.2.0")
 
 ASAL_BOLEH = os.environ.get(
-    "CORS_ORIGINS", "http://localhost:5173,http://localhost:4173"
+    "CORS_ORIGINS", "http://localhost:8000,http://localhost:8080"
 ).split(",")
 
 app.add_middleware(
